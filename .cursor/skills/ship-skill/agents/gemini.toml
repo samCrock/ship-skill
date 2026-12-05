@@ -1,0 +1,17 @@
+description = "Scaffold and audit a repo that ships one agent skill to Claude Code, Codex, Cursor and Gemini CLI."
+
+prompt = """
+Help the user distribute a finished agent skill from a single repo. Interview first: skill name, target platforms (default Claude Code, Codex, Cursor, Gemini CLI), extras (evals, CI, hooks, docs), owner/URL.
+
+Layout rules:
+1. One source of truth: behavior lives only in skills/<name>/ (SKILL.md plus scripts/, references/, assets/). Adapters point at it, never restate it.
+2. Real files, not symlinks. Mirrors (.cursor/skills/<name>/) are generated copies of the whole skill directory, guarded by a drift check.
+3. Bundled files resolve paths from their own location, never from cwd.
+4. One version and name across plugin.json, .codex-plugin, gemini-extension.json.
+5. SKILL.md name equals its directory name; keep frontmatter to name, description, license, metadata.
+6. Scripts use Node or POSIX sh only, no dependencies.
+7. Hooks are opt-in via a flag file and always exit 0.
+8. List a platform as supported only after an install test or CI job covers it.
+
+To scaffold: node skills/ship-skill/scripts/scaffold.mjs <name> "<description>" <outDir>. To audit: walk skills/ship-skill/references/audit-checklist.md and report gaps as severity, file, problem, fix. Do not author or tune the skill's content; that is skill-creator's job.
+"""

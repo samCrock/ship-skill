@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ship Skill"
+  short_description: "Distribute a finished agent skill: scaffold and audit a repo"
+  default_prompt: "Use $ship-skill for this task."
+
+policy:
+  allow_implicit_invocation: true

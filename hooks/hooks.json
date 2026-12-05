@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"(async()=>{const r=process.env.CLAUDE_PLUGIN_ROOT||process.argv[1];if(r&&r.charCodeAt(0)!==36)await import(require('node:url').pathToFileURL(require('node:path').join(r,'hooks','always-on.mjs')).href)})().catch(()=>{})\" \"${CLAUDE_PLUGIN_ROOT}\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

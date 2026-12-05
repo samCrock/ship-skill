@@ -1,0 +1,15 @@
+{
+  "name": "ship-skill",
+  "version": "0.1.0",
+  "description": "Distribute a finished agent skill: scaffold and audit a repo that ships one skill to Claude Code, Codex, Cursor and Gemini CLI with a single source of truth. Starts after the skill is written (use skill-creator to author it).",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Ship Skill",
+    "shortDescription": "Distribute a finished agent skill: scaffold and audit a repo",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ]
+  }
+}

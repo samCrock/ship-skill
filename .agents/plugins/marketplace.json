@@ -1,0 +1,21 @@
+{
+  "name": "ship-skill",
+  "interface": {
+    "displayName": "Ship Skill"
+  },
+  "plugins": [
+    {
+      "name": "ship-skill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/samCrock/ship-skill.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
