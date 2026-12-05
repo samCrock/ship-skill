@@ -31,7 +31,7 @@ You wrote a skill. Now it has to load the same on every agent, and stay that way
 
 **After**
 
-> `node scripts/scaffold.mjs my-skill "<description>" ./my-skill` writes every adapter. CI fails if a copy drifts or the plugin won't load. One source of truth: `skills/my-skill/`.
+> `node skills/ship-skill/scripts/scaffold.mjs my-skill "<description>" ./my-skill` writes every adapter. CI fails if a copy drifts or the plugin won't load. One source of truth: `skills/my-skill/`.
 
 </td>
 </tr>
