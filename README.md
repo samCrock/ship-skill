@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./logo.svg" alt="ship-skill" width="140" />
+  <img src="./logo.svg" alt="ship-skill" width="360" />
 </p>
 <p align="center">
   <strong>Write the skill once. Ship it to every agent.</strong>
