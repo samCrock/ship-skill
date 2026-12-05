@@ -1,6 +1,14 @@
-# ship-skill
+<p align="center">
+  <img src="./logo.svg" alt="ship-skill" width="140" />
+</p>
+<p align="center">
+  <strong>Write the skill once. Ship it to every agent.</strong>
+</p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/platforms-Claude_Code_%C2%B7_Codex_%C2%B7_Cursor_%C2%B7_Gemini_CLI-informational?style=flat" alt="Platforms: Claude Code, Codex, Cursor, Gemini CLI">
+</p>
 
-Distribute a finished agent skill. Scaffold and audit a repo that ships one skill to Claude Code, Codex, Cursor and Gemini CLI from a single source of truth.
 
 ## Install
 
