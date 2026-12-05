@@ -98,23 +98,17 @@ if (on("ci")) {
   files[".github/workflows/plugin-load-check.yml"] = `name: plugin loads in Claude Code\non:\n  pull_request:\n    paths: [.claude-plugin/**, hooks/**, skills/**]\n  push:\n    branches: [main]\njobs:\n  load:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm install -g @anthropic-ai/claude-code\n      - run: |\n          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/scratch"; mkdir -p "$CLAUDE_CONFIG_DIR"\n          claude plugin marketplace add "$GITHUB_WORKSPACE"\n          claude plugin install ${name}@${name}\n          claude plugin list | tee out.txt\n          grep -q "enabled" out.txt\n`;
 }
 if (on("docs")) {
-  const fs2 = Math.min(34, Math.floor(220 / (name.length * 0.62)));
-  files["logo.svg"] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="${name}">
+  // ponytail: text wordmark with a rounded fallback stack; GitHub won't load web fonts inside SVG,
+  // so outline it for a pixel-exact logo with the ship-skill helper scripts/outline-wordmark.mjs (needs opentype.js)
+  const [head, tail = ""] = name.split(/(?=-)/, 2);
+  const lfs = Math.min(88, Math.floor(480 / (name.length * 0.62)));
+  files["logo.svg"] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120" role="img" aria-label="${name}">
   <title>${name}</title>
-  <g fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round">
-    <path d="M128 78 L52 38"/><path d="M128 78 L204 38"/><path d="M128 78 L52 118"/><path d="M128 78 L204 118"/>
-  </g>
-  <g fill="#93C5FD" stroke="#2563EB" stroke-width="5">
-    <rect x="30" y="20" width="44" height="36" rx="8"/><rect x="182" y="20" width="44" height="36" rx="8"/>
-    <rect x="30" y="100" width="44" height="36" rx="8"/><rect x="182" y="100" width="44" height="36" rx="8"/>
-  </g>
-  <rect x="88" y="52" width="80" height="52" rx="12" fill="#2563EB"/>
-  <text x="128" y="85" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700" fill="#FFFFFF">SKILL.md</text>
-  <text x="128" y="200" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="${fs2}" font-weight="700" fill="#2563EB">${name}</text>
+  <text x="260" y="${Math.round(60 + lfs * 0.35)}" text-anchor="middle" font-family="'Titan One','Arial Rounded MT Bold','Trebuchet MS',Arial,sans-serif" font-size="${lfs}" font-weight="700"><tspan fill="#2563EB">${head}</tspan><tspan fill="#60A5FA">${tail}</tspan></text>
 </svg>
 `;
   files["README.md"] = `<p align="center">
-  <img src="./logo.svg" alt="${name}" width="140" />
+  <img src="./logo.svg" alt="${name}" width="360" />
 </p>
 <p align="center">
   <strong>TODO: one-line tagline.</strong>

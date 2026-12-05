@@ -70,6 +70,7 @@ Walk `references/audit-checklist.md`; report gaps as a short prioritized list, f
 - **Hooks are opt-in and fail open.** Gate on a flag file the user creates, strip frontmatter before injecting, never exit non-zero, and ship `.mjs` plus `.sh`/`.ps1` fallbacks only if you need no-Node environments.
 - **Gemini can't import skill folders**, so `GEMINI.md` `@`-imports the SKILL.md and `agents/gemini.toml` carries a self-contained condensed prompt; keep the two honest with a check or a review step.
 - **Don't claim platforms you haven't loaded.** List a platform in docs only after a real install test or CI job covers it.
+- **Logo text must be outlined.** GitHub won't load web fonts inside an SVG, so a custom-font wordmark falls back to a default font. The scaffold writes a text wordmark with a rounded fallback stack; for a pixel-exact one, run `scripts/outline-wordmark.mjs <font.ttf> logo.svg <name>` (the only script that needs a dependency, `opentype.js`, and a font whose license allows outlining).
 - **Docs follow the manifests.** INSTALL.md commands must match the actual plugin/marketplace names; translations lag, so mark English canonical.
 
 ## References (read when needed)
